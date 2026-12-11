@@ -1,0 +1,62 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{2in}
+{\Huge\bfseries Software Requirement Specification\par}
+\vspace{0.4in}
+{\LARGE Pacific Clinic Project\\ WeGoToCalStateLA\par}
+\vspace{0.5in}
+{\large Group 7\\ Alberto Sanchez\\ Jonathan Pablo\\ Tiffany Phan\par}
+\vfill
+CS 3338 -- Software Engineering Tools\\ Version 1.0 -- Snapshot 1\\ December 5, 2026
+\end{titlepage}
+\tableofcontents
+\newpage
+\section{Version Description}
+\begin{tabularx}{\textwidth}{@{}l X l@{}}
+\toprule Version & Description & Date Added\\\midrule
+1.0 & Initial software requirements for Snapshot 1. & December 5, 2026\\
+2.0 & Discussion and account checkpoint draft. & December 11, 2026\\
+3.0 & Resource search and category filters checkpoint draft. & December 11, 2026\\
+4.0 & Navigation and form feedback review draft. & December 11, 2026\\\bottomrule
+\end{tabularx}
+
+\section{Introduction}
+\subsection{Purpose}
+This document describes the planned requirements for WeGoToCalStateLA.
+\subsection{Intended Audience}
+This document is intended for Group 7, testers, and the course instructor.
+\subsection{Software Overview}
+WeGoToCalStateLA is a planned community platform that helps families and friends of Cal State LA students find resources and participate in discussions.
+
+\section{External Interface Requirements}
+\subsection{User Interface}
+The user interface (UI) shall allow users to browse resources, register, sign in, and participate in discussions. Users will interact with the system through buttons, forms, links, and a navigation menu.
+\subsection{Software Interfaces}
+The client shall communicate with the server through an API. The server shall use a database (DB) to store user accounts, resources, posts, and replies. Users will also be able to access external resource websites through links.
+
+\section{Legal and Ethical Considerations}
+\subsection{Data Storage and Privacy}
+The system shall store only necessary user information and protect it from unauthorized access. Passwords must be securely hashed.
+\subsection{Legal and Ethical Issues}
+Users should consent to the collection and use of their information. The platform should respect privacy, protect personal data, and encourage respectful discussions.
+
+\subsection{Checkpoint Updates}
+Snapshot 2 proposes member accounts and signed-in posting and replies. Snapshot 3 adds keyword search and category filtering to the resource directory. Snapshot 4 plans a review of navigation and form feedback. These entries describe the project plan for the checkpoints.
+
+\section{Glossary}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule Acronym & Meaning\\\midrule
+SRS & Software Requirement Specification\\
+UI & User Interface\\
+API & Application Programming Interface\\
+DB & Database\\\bottomrule
+\end{tabularx}
+
+\end{document}
