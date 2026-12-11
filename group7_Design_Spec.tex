@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{tabularx}
+\title{WeGoToCalStateLA Design Specification}
+\author{Group 7}
+\begin{document}
+\maketitle
+\section{Pages}
+\begin{tabularx}{\linewidth}{l X}
+Home & Introduces the platform and links to resources, discussions, and account access.\\
+Resources & Lists resource titles, descriptions, categories, and links.\\
+Discussions & Lists topics and shows replies. Signed-in users can post or reply.\\
+Account & Provides registration, sign-in, and sign-out.\\
+\end{tabularx}
+\section{Application Components}
+The browser displays the pages and sends requests to the server. The server validates requests and checks sign-in before accepting posts or replies. The database stores accounts, resources, posts, and replies.
+\section{Project Tools}
+Git and GitHub track files and revisions. Jira tracks work and issues. TestRail records test cases, runs, and reports. Docker packages the runtime. LaTeX formats the project documents.
+\section{Proposed Docker Dependencies}
+For planning, this specification assumes a browser frontend served by a Node.js application and a separate PostgreSQL database. Confirm the stack and pin versions before implementation.
+\begin{itemize}
+\item Application image: Node.js and npm, application source, and browser assets.
+\item Application packages: Express for web routes, pg for database access, bcryptjs for password hashing, and express-session with connect-pg-simple for sessions.
+\item Database image: PostgreSQL, initialization scripts, and a persistent data volume.
+\item The proposed \texttt{docker-compose.yml} connects the application to PostgreSQL on the internal network. Only the application port is published.
+\item For a future local deployment, create an untracked \texttt{.env} with matching \texttt{PGPASSWORD} and \texttt{POSTGRES\_PASSWORD} values and a \texttt{SESSION\_SECRET}. Build and tag the application image before starting Compose.
+\end{itemize}
+\end{document}

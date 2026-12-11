@@ -1,0 +1,25 @@
+# Planned deployment. The application image must be built before running.
+services:
+  app:
+    image: wegotocalstatela-app:planned
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      PORT: "3000"
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: wegotocalstatela
+      PGUSER: wegotocalstatela
+    depends_on:
+      - db
+  db:
+    image: postgres:16
+    env_file: .env
+    environment:
+      POSTGRES_DB: wegotocalstatela
+      POSTGRES_USER: wegotocalstatela
+    volumes:
+      - database_data:/var/lib/postgresql/data
+volumes:
+  database_data:
