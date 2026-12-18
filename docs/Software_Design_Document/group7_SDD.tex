@@ -21,19 +21,16 @@ CS 3338 -- Software Engineering Tools\\ Version 1.0 -- Snapshot 1\\ December 5, 
 \section{Version Description}
 \begin{tabularx}{\textwidth}{@{}l X l@{}}
 \toprule Version & Description & Date Added\\\midrule
-1.0 & Initial software design for Snapshot 1. & December 5, 2026\\
-2.0 & Discussion and account checkpoint draft. & December 11, 2026\\
-3.0 & Resource search and category filters checkpoint draft. & December 11, 2026\\
-4.0 & Navigation and form feedback review draft. & December 11, 2026\\\bottomrule
+1.0 & Initial design for Snapshot 1, including architecture, interface, and data model. & December 5, 2026\\\bottomrule
 \end{tabularx}
 
 \section{Introduction}
 \subsection{Purpose}
-This document explains the planned design and structure of WeGoToCalStateLA.
+This document describes the proposed design of WeGoToCalStateLA for the Pacific Clinic Project. It establishes a common technical plan for Group 7 before implementation and testing.
 \subsection{Intended Audience}
-This document is intended for Group 7, testers, and the course instructor.
+The intended audience includes the development team, course instructor, testers, and stakeholders reviewing the project.
 \subsection{System Overview}
-WeGoToCalStateLA is a planned community platform where families and friends of Cal State LA students can find resources and participate in discussions.
+WeGoToCalStateLA is a community platform intended to connect the families and friends of Cal State LA students with helpful resources and supportive discussions. The platform emphasizes student support rather than general social networking. Snapshot 1 documents the planned features; the current group repository contains initial project folders and placeholder files, not a working implementation.
 
 \section{System Architecture}
 \subsection{System Workflow}
@@ -41,25 +38,44 @@ WeGoToCalStateLA is a planned community platform where families and friends of C
 \item A visitor opens the platform in a web browser and views the home page.
 \item The visitor browses available campus and community resources or signs in to participate in discussions.
 \item The client sends a request to the application server when data is needed or a user submits content.
-\item The server retrieves or updates information in the database.
-\item The client displays the result to the user.
+\item The server validates the request, checks access permissions when necessary, and retrieves or updates records in the database.
+\item The server returns the result, and the client displays updated content or an appropriate error message.
 \end{enumerate}
 \subsection{System Components}
-The proposed system has three main components.
+The proposed architecture separates presentation, application logic, and persistent data. The final framework and database engine are to be selected during implementation.
+\begin{center}
+\fbox{Web browser / client} $\longleftrightarrow$ \fbox{Application server} $\longleftrightarrow$ \fbox{Database}
+\end{center}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule Component & Responsibility\\\midrule
 Client-side & Present pages, navigation, forms, resources, and discussions.\\
 Server-side & Handle application requests, authentication, validation, and access control.\\
 Database & Store account information, resource entries, discussion posts, and replies.\\
-\bottomrule
+External links & Direct users to relevant campus and community support websites.\\\bottomrule
+\end{tabularx}
+
+\subsection{Repository Organization}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule Directory & Intended use\\\midrule
+\texttt{src/} & Application source code.\\
+\texttt{Assets/} & Images and other interface assets.\\
+\texttt{Design/} & Design materials and documentation.\\
+\texttt{test/} & Testing materials.\\\bottomrule
 \end{tabularx}
 
 \section{User Interface}
 \subsection{How to Use the System}
-Users open the home page, browse resources, or sign in to create discussion posts and replies. The navigation menu allows users to move between these pages.
+The planned home page introduces the platform and provides navigation to resources, discussions, and account access. Users can browse resources without needing to post. A registered user signs in, opens the discussion area, reads existing posts, and submits a new post or reply. Clear navigation, readable labels, and feedback for invalid inputs should help users complete these actions.
+\subsection{Planned Screens}
+\begin{itemize}
+\item Home: introduction and navigation to major features.
+\item Resources: categorized links and descriptions of student support services.
+\item Discussions: list of topics, individual posts, and replies.
+\item Account: registration, sign-in, and sign-out controls.
+\end{itemize}
 
-\subsection{Database Design}
-The planned database (DB) stores users, resources, posts, and replies.
+\section{Database Design}
+The following logical data model is proposed for Snapshot 1. It describes intended entities and relationships, rather than a schema already deployed.
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule Entity & Key fields and purpose\\\midrule
 Users & User ID (PK), display name, email, password hash, role; identifies registered users.\\
@@ -68,16 +84,15 @@ Posts & Post ID (PK), user ID (FK), title, content, creation date; stores discus
 Replies & Reply ID (PK), post ID (FK), user ID (FK), content, creation date; stores responses.\\\bottomrule
 \end{tabularx}
 
-A user can create multiple posts and replies. Each reply belongs to one post. Foreign keys connect related records.
-
-\subsection{Checkpoint Updates}
-Snapshot 2 proposes member accounts and signed-in posting and replies. Snapshot 3 adds keyword search and category filtering to the resource directory. Snapshot 4 plans a review of navigation and form feedback. These entries describe the project plan for the checkpoints.
+A user may create multiple posts and replies. Each reply belongs to one post. Foreign keys maintain these relationships. Passwords must be stored as secure hashes rather than plain text, and user data should be limited to information needed to operate the platform.
 
 \section{Glossary}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule Acronym & Meaning\\\midrule
 SDD & Software Design Document\\
+SRS & Software Requirement Specification\\
 UI & User Interface\\
+API & Application Programming Interface\\
 DB & Database\\
 PK & Primary Key\\
 FK & Foreign Key\\
@@ -88,5 +103,6 @@ URL & Uniform Resource Locator\\\bottomrule
 \begin{enumerate}
 \item Ascent, Pacific Clinic Project. \url{https://ascent.cysun.org/project/project/view/237}
 \item Group 7, CS3338 Final Project repository. \url{https://github.com/jp479/CS3338-Final-Project}
+\item Group 7, Software Requirement Specification, version 1.0.
 \end{enumerate}
 \end{document}

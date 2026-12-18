@@ -21,42 +21,64 @@ CS 3338 -- Software Engineering Tools\\ Version 1.0 -- Snapshot 1\\ December 5, 
 \section{Version Description}
 \begin{tabularx}{\textwidth}{@{}l X l@{}}
 \toprule Version & Description & Date Added\\\midrule
-1.0 & Initial software requirements for Snapshot 1. & December 5, 2026\\
-2.0 & Discussion and account checkpoint draft. & December 11, 2026\\
-3.0 & Resource search and category filters checkpoint draft. & December 11, 2026\\
-4.0 & Navigation and form feedback review draft. & December 11, 2026\\\bottomrule
+1.0 & Initial requirements for Snapshot 1, including interfaces and ethical considerations. & December 5, 2026\\\bottomrule
 \end{tabularx}
 
 \section{Introduction}
 \subsection{Purpose}
-This document describes the planned requirements for WeGoToCalStateLA.
+This document specifies the proposed requirements for WeGoToCalStateLA, the Pacific Clinic Project selected by Group 7. It defines the expected behavior of the software and provides a baseline for development and testing.
 \subsection{Intended Audience}
-This document is intended for Group 7, testers, and the course instructor.
+This document is intended for Group 7 developers, testers, the course instructor, and stakeholders interested in the system's functionality.
 \subsection{Software Overview}
-WeGoToCalStateLA is a planned community platform that helps families and friends of Cal State LA students find resources and participate in discussions.
+WeGoToCalStateLA is intended to strengthen the support networks of Cal State LA students by giving family members and friends a central place to find resources, engage in discussions, and connect with the community. The goal is to promote supportive and constructive engagement, rather than to duplicate a general-purpose social media platform. This document defines the proposed Snapshot 1 scope, not functionality already implemented in the initial repository.
+
+\section{Functional Requirements}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule ID & Requirement\\\midrule
+FR-01 & The system shall display a home page introducing the platform and its purpose.\\
+FR-02 & The system shall allow visitors to browse campus and community resources by category.\\
+FR-03 & The system shall display a title, description, and link for each resource.\\
+FR-04 & The system shall allow users to register, sign in, and sign out.\\
+FR-05 & The system shall allow users to read discussion posts and replies.\\
+FR-06 & The system shall allow authenticated users to create posts and reply to existing posts.\\
+FR-07 & The system shall validate required input and display understandable feedback when an operation fails.\\\bottomrule
+\end{tabularx}
 
 \section{External Interface Requirements}
 \subsection{User Interface}
-The user interface (UI) shall allow users to browse resources, register, sign in, and participate in discussions. Users will interact with the system through buttons, forms, links, and a navigation menu.
+The system shall provide a web interface with clear navigation between the home, resources, discussions, and account pages. Users shall be able to interact with forms, buttons, and links through a browser. The interface shall provide readable text and meaningful input labels, and shall communicate successful submissions and errors clearly. The layout should support common desktop and mobile screen sizes.
 \subsection{Software Interfaces}
-The client shall communicate with the server through an API. The server shall use a database (DB) to store user accounts, resources, posts, and replies. Users will also be able to access external resource websites through links.
+The client shall communicate with the application server through an API using HTTP requests, with HTTPS required for deployment. The server shall communicate with a database to retrieve and store account information, resources, posts, and replies. The resource section shall provide links to external campus or community websites. No direct connection to clinical record systems is required for the proposed scope.
+
+\section{Nonfunctional Requirements}
+\begin{itemize}
+\item Usability: the interface shall use consistent navigation and understandable labels.
+\item Security: account credentials shall be protected, and authenticated operations shall enforce access permissions.
+\item Reliability: failed requests shall display an error without falsely reporting a successful operation.
+\item Maintainability: source code, assets, design materials, and tests shall be organized in the group repository.
+\end{itemize}
 
 \section{Legal and Ethical Considerations}
 \subsection{Data Storage and Privacy}
-The system shall store only necessary user information and protect it from unauthorized access. Passwords must be securely hashed.
+The platform shall collect only account information necessary for participation and shall protect it against unauthorized access. Passwords shall not be stored as plain text. The system should explain what information is collected and how it is used before users register or submit personal information. Users should avoid publishing sensitive personal information about students or other community members in discussion posts.
 \subsection{Legal and Ethical Issues}
-Users should consent to the collection and use of their information. The platform should respect privacy, protect personal data, and encourage respectful discussions.
-
-\subsection{Checkpoint Updates}
-Snapshot 2 proposes member accounts and signed-in posting and replies. Snapshot 3 adds keyword search and category filtering to the resource directory. Snapshot 4 plans a review of navigation and form feedback. These entries describe the project plan for the checkpoints.
+The platform should obtain informed agreement to its privacy notice and community rules, respect intellectual property when displaying third-party materials, and promote respectful communication. Resource information should be checked for accuracy and should not be presented as professional medical advice. The proposed platform is a community resource and discussion service, not a medical record system. The team should consider accessibility, user consent, and applicable data protection obligations before any public deployment.
 
 \section{Glossary}
 \begin{tabularx}{\textwidth}{@{}l X@{}}
 \toprule Acronym & Meaning\\\midrule
 SRS & Software Requirement Specification\\
+SDD & Software Design Document\\
 UI & User Interface\\
 API & Application Programming Interface\\
-DB & Database\\\bottomrule
+HTTP & Hypertext Transfer Protocol\\
+HTTPS & Hypertext Transfer Protocol Secure\\
+FR & Functional Requirement\\\bottomrule
 \end{tabularx}
 
+\section{References}
+\begin{enumerate}
+\item Ascent, Pacific Clinic Project. \url{https://ascent.cysun.org/project/project/view/237}
+\item Group 7, CS3338 Final Project repository. \url{https://github.com/jp479/CS3338-Final-Project}
+\end{enumerate}
 \end{document}
